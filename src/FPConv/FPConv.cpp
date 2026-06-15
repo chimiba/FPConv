@@ -54,8 +54,8 @@ FPConv::FPConv(OperatorPtr parentOp, Target* target, int wEIn, int wFIn, int wEO
 
 
 
-    addInput("X", wEIn +wFIn +3 );
-    addOutput("R",wEOut, wEOut +3);
+    addInput("X", wEIn + wFIn +3 );
+    addOutput("R",wEOut + wFOut +3);
 
 
 
@@ -132,21 +132,20 @@ void FPConv::emulate(TestCase* tc)
 }
 
  void FPConv::registerFactory()
-    {
-        static OperatorFactory factory(
-            "CONV",
-            "Convertisseur entre deux formats virgule flottante FloPoCo",
-            "Conversions", "",
-            "wEIn(int): largeur exposant entree; "
-            "wFIn(int): largeur fraction entree; "
-            "wEOut(int): largeur exposant sortie; "
-            "wFOut(int): largeur fraction sortie",
-            "",
-            FPConv::parseArguments, nullptr
-        );
-        FactoryRegistry::getFactoryRegistry().registerFactory(factory, false);
-    }
-
+{
+    static OperatorFactory factory(
+        "FPConv",
+        "Converts between two FloPoCo floating-point formats",
+        "Conversions", "",
+        "wEIn(int): input exponent width; "
+        "wFIn(int): input fraction width; "
+        "wEOut(int): output exponent width; "
+        "wFOut(int): output fraction width",
+        "",
+        FPConv::parseArguments, nullptr
+    );
+    FactoryRegistry::getFactoryRegistry().registerFactory(factory, false);
+}
     OperatorPtr FPConv::parseArguments(OperatorPtr parentOp, Target* target,
                                       vector<string>& args, UserInterface& ui)
     {
